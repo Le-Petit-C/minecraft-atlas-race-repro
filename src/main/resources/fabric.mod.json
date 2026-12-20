@@ -3,13 +3,13 @@
 	"id": "atlas_race_repro",
 	"version": "${mod_version}",
 	"name": "Atlas Race Repro",
-	"description": "Minimal reproduction: widening the startup window between resource reload completion and the first GameRenderer.render makes 26.2 crash with 'Missing uniform Globals (should be UNIFORM_BUFFER)'.",
+	"description": "Minimal reproduction: widening the startup window between resource reload completion and the first GameRenderer.render makes 26.4.1 crash with 'Missing uniform Globals (should be UNIFORM_BUFFER)'.",
 	"environment": "client",
 	"mixins": [
 		"atlas_race_repro.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",
-		"minecraft": "26.2"
+		"minecraft": "26.4.1"
 	}
 }
