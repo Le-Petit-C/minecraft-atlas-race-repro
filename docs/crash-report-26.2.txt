@@ -1,0 +1,141 @@
+---- Minecraft Crash Report ----
+// My bad.
+
+Time: 2026-12-20 12:41:15
+Description: Unexpected error
+
+java.lang.IllegalStateException: Missing uniform Globals (should be UNIFORM_BUFFER)
+	at knot//com.mojang.blaze3d.opengl.GlCommandEncoder.trySetup(GlCommandEncoder.java:536)
+	at knot//com.mojang.blaze3d.opengl.GlCommandEncoder.executeDraw(GlCommandEncoder.java:446)
+	at knot//com.mojang.blaze3d.opengl.GlRenderPass.draw(GlRenderPass.java:181)
+	at knot//com.mojang.blaze3d.systems.RenderPass.draw(RenderPass.java:238)
+	at knot//net.minecraft.client.renderer.texture.SpriteContents$AnimationState.drawToAtlas(SpriteContents.java:382)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.uploadAnimationFrames(TextureAtlas.java:242)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.cycleAnimationFrames(TextureAtlas.java:232)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.tick(TextureAtlas.java:252)
+	at knot//net.minecraft.client.renderer.texture.TextureManager.tick(TextureManager.java:111)
+	at knot//net.minecraft.client.Minecraft.runTick(Minecraft.java:1243)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:959)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+
+A detailed walkthrough of the error, its code path and all known details is as follows:
+---------------------------------------------------------------------------------------
+
+-- Head --
+Thread: Render thread
+Stacktrace:
+	at knot//com.mojang.blaze3d.opengl.GlCommandEncoder.trySetup(GlCommandEncoder.java:536)
+	at knot//com.mojang.blaze3d.opengl.GlCommandEncoder.executeDraw(GlCommandEncoder.java:446)
+	at knot//com.mojang.blaze3d.opengl.GlRenderPass.draw(GlRenderPass.java:181)
+	at knot//com.mojang.blaze3d.systems.RenderPass.draw(RenderPass.java:238)
+	at knot//net.minecraft.client.renderer.texture.SpriteContents$AnimationState.drawToAtlas(SpriteContents.java:382)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.uploadAnimationFrames(TextureAtlas.java:242)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.cycleAnimationFrames(TextureAtlas.java:232)
+	at knot//net.minecraft.client.renderer.texture.TextureAtlas.tick(TextureAtlas.java:252)
+
+-- Uptime --
+Details:
+	JVM uptime: 29.275s
+	Wall uptime: 12.567s
+	High-res time: 12.083s
+	Client ticks: 0 ticks / 0.000s
+Stacktrace:
+	at knot//net.minecraft.client.Minecraft.fillReport(Minecraft.java:2496)
+	at knot//net.minecraft.client.Minecraft.emergencySaveAndCrash(Minecraft.java:1008)
+	at knot//net.minecraft.client.Minecraft.run(Minecraft.java:983)
+	at knot//net.minecraft.client.main.Main.main(Main.java:292)
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:517)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72)
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
+
+-- Last reload --
+Details:
+	Reload number: 1
+	Reload reason: initial
+	Finished: No
+	Packs: vanilla
+
+-- System Details --
+Details:
+	Minecraft Version: 26.2
+	Minecraft Version ID: 26.2
+	Operating System: Windows 11 (amd64) version 10.0
+	Java Version: 25.0.2, Azul Systems, Inc.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode, sharing), Azul Systems, Inc.
+	Memory: 207734224 bytes (198 MiB) / 436207616 bytes (416 MiB) up to 8518631424 bytes (8124 MiB)
+	Memory (heap): init: 508MiB, used: 215MiB, committed: 416MiB, max: 8124MiB
+	Memory (non-head): init: 007MiB, used: 150MiB, committed: 153MiB, max: 000MiB
+	CPUs: 20
+	Processor Vendor: GenuineIntel
+	Processor Name: 13th Gen Intel(R) Core(TM) i5-13500HX
+	Identifier: Intel64 Family 6 Model 191 Stepping 2
+	Microarchitecture: unknown
+	Frequency (GHz): 2.69
+	Number of physical packages: 1
+	Number of physical CPUs: 14
+	Number of logical CPUs: 20
+	Graphics card #0 name: Intel(R) UHD Graphics
+	Graphics card #0 vendor: Intel Corporation
+	Graphics card #0 VRAM (MiB): 2048.00
+	Graphics card #0 deviceId: VideoController1
+	Graphics card #0 versionInfo: 32.0.101.7088
+	Graphics card #1 name: NVIDIA GeForce RTX 4060 Laptop GPU
+	Graphics card #1 vendor: NVIDIA
+	Graphics card #1 VRAM (MiB): 8188.00
+	Graphics card #1 deviceId: VideoController2
+	Graphics card #1 versionInfo: 32.0.15.9174
+	Memory slot #0 capacity (MiB): 16384.00
+	Memory slot #0 clockSpeed (GHz): 4.80
+	Memory slot #0 type: DDR5
+	Memory slot #1 capacity (MiB): 16384.00
+	Memory slot #1 clockSpeed (GHz): 4.80
+	Memory slot #1 type: DDR5
+	Virtual memory max (MiB): 49895.87
+	Virtual memory used (MiB): 46821.63
+	Swap memory total (MiB): 17408.00
+	Swap memory used (MiB): 2864.17
+	Space in storage for jna.tmpdir (MiB): <path not set>
+	Space in storage for org.lwjgl.system.SharedLibraryExtractPath (MiB): <path not set>
+	Space in storage for io.netty.native.workdir (MiB): <path not set>
+	Space in storage for java.io.tmpdir (MiB): available: 52157.85, total: 271114.00
+	Space in storage for workdir (MiB): available: 67381.88, total: 307200.00
+	Operating System Version: Microsoft Windows 11 (Home) build 26300
+	Process Elevated: false
+	Process Loads: Uptime: 29s, user: 60s (207.28%), kernel: 8s (25.82%), total: 68s (233.10%)
+	Process Virtual Size (MiB): 2824.36
+	Process Resident Size (MiB): 788.33
+	JVM Flags: 1 total; -XX:StackShadowPages=32
+	Debug Flags: 0 total; 
+	Launched Version: Fabric
+	Backend library: LWJGL version 3.4.1-snapshot
+	Window size: 854x480
+	Surface Info: unconfigured
+	GFLW Platform: win32
+	Graphics Device: NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2
+	Graphics Backend: OpenGL
+	Graphics Vendor: NVIDIA Corporation
+	Graphics Drivers: 3.3.0 NVIDIA 591.74
+	Graphics Device Extensions: GL_ARB_multi_draw_indirect, GL_ARB_buffer_storage, GL_ARB_shader_draw_parameters, GL_ARB_base_instance, GL_KHR_debug, GL_ARB_draw_indirect, GL_ARB_clip_control, GL_ARB_vertex_attrib_binding, GL_ARB_direct_state_access, GL_EXT_texture_filter_anisotropic
+	Graphics Device Type: OTHER
+	Graphics Device Features: DeviceFeatures[shaderDrawParameters=true, multiDrawDirectInterleaved=false, multiDrawDirectSeparate=true, multiDrawIndirect=true, drawIndirect=true, nonZeroFirstInstance=true, persistentMapping=true]
+	GL debug messages: 
+	Is Modded: Definitely; Client brand changed to 'fabric'
+	Universe: 400921fb54442d18
+	Type: Client
+	Transparency: regular
+	Render Distance: 16/16 chunks
+	Narrator config: OFF
+	Narrator status: true
+	Resource Packs: vanilla
+	Sound Cache: 0 bytes in 0 buffers
+	Current Language: zh_cn
+	Locale: zh_CN
+	System encoding: GBK
+	File encoding: UTF-8
+	CPU: 20x 13th Gen Intel(R) Core(TM) i5-13500HX
